@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f0f8ff;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            transition: background-color 0.5s;
+        }
+        #initial {
+            display: block;
+        }
+        #card {
+            display: none;
+        }
+        h1 {
+            font-size: 3em;
+            color: #ff69b4;
+            margin-bottom: 20px;
+        }
+        p {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+        }
+        .cake {
+            font-size: 5em;
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 1.2em;
+            background-color: #ff69b4;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            min-height: 44px; /* iOS touch-friendly minimum */
+        }
+        button:hover {
+            background-color: #ff1493;
+        }
+        #message {
+            display: none;
+            font-size: 1.2em;
+            margin-top: 20px;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            margin: 10px;
+            border-radius: 10px;
+        }
+        .media-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        .video-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        .video-container img {
+            max-width: 200px;
+            margin: 10px;
+        }
+        .video-container iframe {
+            max-width: 560px;
+            height: 315px;
+            border-radius: 10px;
+            margin: 10px;
+        }
+        audio {
+            display: none; /* Hide the audio controls since it's background music */
+        }
+
+        /* Responsive styles for mobile devices */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            p {
+                font-size: 1.2em;
+            }
+            .cake {
+                font-size: 3em;
+            }
+            button {
+                font-size: 1em;
+                padding: 12px 24px;
+            }
+            .media-container img {
+                max-width: 150px;
+            }
+            .video-container {
+                flex-direction: column;
+                border: 1px solid #ff69b4;
+            }
+            .video-container img {
+                max-width: 30%;
+            }
+            .video-container iframe {
+                max-width: 90%;
+                height: auto;
+                aspect-ratio: 16 / 9; /* Maintain aspect ratio */
+            }
+            #message {
+                font-size: 1em;
+            }
+        }
+
+        /* Specific adjustments for iOS devices */
+        @media (max-width: 768px) and (-webkit-min-device-pixel-ratio: 2) {
+            body {
+                -webkit-text-size-adjust: 100%; /* Prevent text scaling on iOS */
+            }
+            .video-container iframe {
+                width: 100%;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="initial">
+        <h1>Ready for a Surprise?</h1>
+        <p>Click the button below to open your birthday card!</p>
+        <button onclick="openCard()">Open Card</button>
+    </div>
+
+    <div id="card">
+        <div class="cake">🎂</div>
+        <h1>Happy Birthday!</h1>
+        <p>Wishing you a fantastic day filled with joy and surprises!</p>
+        
+        <!-- Container with GIF - Photo - GIF -->
+        <div class="media-container">
+            <img src="peydance.gif" alt="Birthday GIF Left">
+            <img src="photo.gif" alt="Birthday Image">
+        </div>
+        
+        <button onclick="showMessage()">Click for a Special Message</button>
+        <div id="message">
+            <p>May all your dreams come true! 🎉</p>
+            <!-- Container with image on the left and video on the right -->
+            <div class="video-container">
+                <h3>Josh's Greeting</h3>
+                <img src="josh.jpg" alt="Side Image">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/TGZBWieu1PU?si=GAKKPwjGud_wmBTX&amp;controls=0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-container">
+                <h3>Shilo's Greeting</h3>
+                <img src="shilo.jpg" alt="Side Image">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/KugIFPdPpUA?si=di1zL3-_CRxrrYPp&amp;controls=0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <!-- Background music that plays once when the message is shown -->
+            <audio id="bgMusic" src="https://www.soundjay.com/misc/sounds/bell-ringing-05.wav" preload="auto"></audio>
+            <audio id="bdayMusic" src="bday.mp3" preload="auto"></audio>
+        </div>
+    </div>
+
+    <script>
+        function openCard() {
+            document.getElementById('initial').style.display = 'none';
+            document.getElementById('card').style.display = 'block';
+            document.body.style.backgroundColor = '#ffe4e1'; // Change background on open
+            const music = document.getElementById('bdayMusic');
+            music.play().catch(e => console.log('Autoplay blocked:', e)); // Handle autoplay restrictions
+        }
+        function showMessage() {
+            document.getElementById('message').style.display = 'block';
+            // Play the background music once (not looping)
+            const music = document.getElementById('bgMusic');
+            music.play().catch(e => console.log('Autoplay blocked:', e)); // Handle autoplay restrictions
+        }
+    </script>
+</body>
+</html>
