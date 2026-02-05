@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Birthday!</title>
+    <title>Survey</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -139,14 +139,14 @@
 </head>
 <body>
     <div id="initial">
-        <h1>Ready for a Surprise?</h1>
-        <p>Click the button below to open your birthday card!</p>
-        <button onclick="openCard()">Open Card</button>
+        <h1>Before proceeding make sure you are ready to answer this survey!</h1>
+        <p>Click the button below to proceed!</p>
+        <button onclick="openCard()">Open Survey</button>
     </div>
 
     <div id="card">
         <div class="cake">🎂</div>
-        <h1>Happy Birthday!</h1>
+        <h1>Happy Birthday Julie!</h1>
         <p>Wishing you a fantastic day filled with joy and surprises!</p>
         
         <!-- Container with GIF - Photo - GIF -->
@@ -154,10 +154,12 @@
             <img src="peydance.gif" alt="Birthday GIF Left">
             <img src="photo.gif" alt="Birthday Image">
         </div>
+        <h5>Nice moves you got there.</h5>
+        <p>It naybe kinda late, but I hope this simple birthday greeting finds you joy</p>
         
         <button onclick="showMessage()">Click for a Special Message</button>
         <div id="message">
-            <p>May all your dreams come true! 🎉</p>
+            <p>chielo hit me up and I decided to make a website. At first I only wanted to make my own greeting but I thought, why not ask them for a video greeting. So here are our greetings to you. May all your dreams come true! 🎉</p>
             <!-- Container with image on the left and video on the right -->
             <div class="video-container">
                 <h3>Josh's Greeting</h3>
@@ -173,7 +175,19 @@
                 <h3>Rod's Greeting</h3>
                 <img src="rod.jpg" alt="Side Image">
                 <iframe width="560" height="315" src="https://www.youtube.com/embed/_BEo_hKX4IM?si=bvHCLYq9l2h7liaw&amp;controls=0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-            </div><!-- Background music that plays once when the message is shown -->
+            </div>
+            <div class="video-container">
+                <h3>Gelo's Greeting</h3>
+                <img src="bdaygurl.jpg" alt="Side Image">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/auGvmUng5tw?si=N6pe8QEdaLEf3gLN&amp;controls=0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-container">
+                <h3>Johann's Greeting</h3>
+                <img src="joboy.jpg" alt="Side Image">
+                <h5>Joboy is not replying to the message so here is his Chinese Arc</h5>
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/mTBNxVgx2EY?si=tyUHGH1Q575MivGS&amp;controls=0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <!-- Background music that plays once when the message is shown -->
             <audio id="bgMusic" src="https://www.soundjay.com/misc/sounds/bell-ringing-05.wav" preload="auto"></audio>
             <audio id="bdayMusic" src="bday.mp3" preload="auto"></audio>
         </div>
@@ -197,3 +211,4 @@
 </body>
 
 </html>
+
